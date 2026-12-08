@@ -12,6 +12,24 @@ import { processSteps, prototypeSteps, shipSteps } from '../data/processSteps';
       </h2>
     </div>
 
+    <!-- Systematize: teaser for the /systematize walkthrough page -->
+    <div class="card-hard reveal p-6 sm:p-10 mb-8">
+      <p class="pill-tag text-ink mb-5">Systematize</p>
+      <h3 class="font-serif text-2xl sm:text-3xl text-ink mb-4">
+        From customer noise to ranked opportunities.
+      </h3>
+      <p class="text-ink/80 leading-relaxed max-w-[640px] mb-6">
+        A skill chain I built in Claude that turns tickets, sales notes, and
+        interviews into one prioritized opportunity brief.
+      </p>
+      <ol class="funnel-strip mb-8" aria-label="Skill chain stages">
+        {['Collect', 'Cluster', 'Segment', 'Size', 'Prioritize'].map((stage) => (
+          <li><span class="skill-chip funnel-chip">{stage}</span></li>
+        ))}
+      </ol>
+      <a href="/systematize" class="btn-hard">See how it works</a>
+    </div>
+
     <!-- Flagship: productpriority.app -->
     <div class="card-hard reveal p-6 sm:p-10 mb-8">
       <p class="pill-tag text-ink mb-5">Flagship Project</p>
