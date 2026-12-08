@@ -1,7 +1,15 @@
 // Content for the /systematize page. This is the method only: no customer
 // names, quotes, or metrics belong anywhere in this file.
 
-export type SystematizeIcon = 'inbox' | 'cluster' | 'layers' | 'scale' | 'target';
+export type SystematizeIcon =
+  | 'inbox'
+  | 'cluster'
+  | 'layers'
+  | 'scale'
+  | 'target'
+  | 'clipboard'
+  | 'flask'
+  | 'docpen';
 
 export interface SystematizeStep {
   id: string;
@@ -80,6 +88,71 @@ export const systematizeSteps: SystematizeStep[] = [
   },
 ];
 
+// Part 2: Opportunity to PRD.
+export const prdSteps: SystematizeStep[] = [
+  {
+    id: 'assess',
+    icon: 'clipboard',
+    title: 'Assess the opportunity',
+    goal: 'Align on why this problem is worth solving now, before detailing how. Restate the problem, name the segment and funnel stage, quantify business impact, state a hypothesis, and check fit against objectives and the roadmap.',
+    readsFrom: 'The ranked opportunity brief, sizing table, and my objectives and roadmap context.',
+    writesTo: 'A one-page opportunity brief.',
+    checkpoint: 'I decide proceed, park, or kill.',
+  },
+  {
+    id: 'spike',
+    icon: 'flask',
+    title: 'Feasibility spike',
+    goal: 'Confirm that data, latency, cost, and accuracy can actually solve the narrowed problem. Check data availability, plan the smallest prototype, estimate cost per inference, and set acceptable error thresholds and failure modes.',
+    readsFrom: 'The approved one-pager and the data and constraints I provide.',
+    writesTo: 'Feasibility notes with a verdict and top risks.',
+    checkpoint: 'I decide proceed, adjust scope, or stop. All estimates are labeled as assumptions.',
+  },
+  {
+    id: 'prd',
+    icon: 'docpen',
+    title: 'Draft the PRD',
+    goal: 'Turn the approved one-pager, feasibility notes, and sizing table into a 10-section PRD draft.',
+    readsFrom: 'The one-pager, feasibility notes, and sizing table.',
+    writesTo: 'Copy-ready text only. It never writes to my docs or tickets.',
+    checkpoint: 'I review, edit, and paste it into my own tool. Anything missing is flagged as "needs input" rather than guessed.',
+  },
+];
+
+// Where each PRD section's content comes from.
+export const prdMapping = [
+  { section: 'Overview', source: 'The opportunity one-pager' },
+  { section: 'Goals and impact, key metrics', source: 'The sizing table' },
+  { section: 'Scope and out of scope', source: 'The prioritization output' },
+  { section: 'Functional requirements', source: 'Root-cause themes, and segment and funnel tags' },
+  { section: 'Non-functional requirements', source: 'The feasibility notes' },
+  { section: 'Risks and mitigation', source: 'Feasibility risks and low-confidence flags' },
+  { section: 'Milestones, GTM, documentation', source: 'My own input' },
+];
+
+export const prdStructure = `PRD: [Feature name] - DRAFT FOR HUMAN REVIEW
+1. Overview
+2. Goals and Impact
+3. Scope and Constraints
+4. Functional Requirements
+5. Non-Functional Requirements
+6. Stakeholders
+7. Risks and Mitigation
+8. Milestones and Timeline
+9. Release and Go-to-Market Plan
+10. Documentation and Support`;
+
+export const coordinatorSkillMd = `---
+name: customer-problem-to-prd
+description: Runs the chain from a ranked opportunity brief to a
+  copy-ready PRD draft, with human gates between stages.
+---
+
+1. Run opportunity-assessment. GATE: proceed, park, or kill?
+2. Run feasibility-spike. GATE: proceed, adjust, or stop?
+3. Run prd-writer. Output text only; the human publishes.
+Never skip a gate. Never invent data.`;
+
 // Funnel tag vocabulary shown inside Step 3.
 export const funnelTags = [
   {
@@ -128,12 +201,10 @@ export const setupSteps = [
 export const skillTree = `.claude/
   skills/
     problem-to-opportunity/
-      SKILL.md
-      templates/
-        signal-log.md
-        themes.md
-        sizing-table.md
-        opportunity-brief.md`;
+    opportunity-assessment/
+    feasibility-spike/
+    prd-writer/
+    customer-problem-to-prd/   # coordinator`;
 
 export const skillMd = `---
 name: problem-to-opportunity
@@ -163,6 +234,8 @@ export const guardrails = [
   'Human review gates between stages.',
   'No invented data; unknowns are flagged.',
   'I read every SKILL.md and script before installing anything third-party, since skills can run code.',
+  'The PRD is output as copy-ready text. It never writes to my tools, so a person always reviews it first.',
+  'Missing information is flagged "needs input" instead of guessed.',
 ];
 
 // Set this to the public starter-skill repo URL once it exists. While it is

@@ -1,0 +1,165 @@
+---
+import { funnelTags, type SystematizeStep } from '../data/systematize';
+
+interface Props {
+  steps: SystematizeStep[];
+  /** 'funnel' draws a tapered band behind the icons; 'line' a plain connector. */
+  variant?: 'funnel' | 'line';
+  /** Optional link shown at the bottom of the last step's panel. */
+  next?: { href: string; label: string };
+}
+
+const { steps, variant = 'funnel', next } = Astro.props;
+
+const panelRows = [
+  { key: 'goal', label: 'Goal' },
+  { key: 'readsFrom', label: 'Reads from' },
+  { key: 'writesTo', label: 'Writes to' },
+  { key: 'checkpoint', label: 'Human checkpoint' },
+] as const;
+---
+
+<div class={`sys-stepper sys-stepper--${variant}`} style={`--cols: ${steps.length}`} data-stepper>
+  <div class="sys-funnel" aria-hidden="true"></div>
+  {
+    steps.map((step, i) => (
+      <>
+        <div class="sys-step" style={`--col: ${i + 1}`}>
+          <button
+            type="button"
+            class="sys-step-trigger"
+            id={`step-tab-${step.id}`}
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`step-panel-${step.id}`}
+            data-step-trigger
+          >
+            <span class="process-icon sys-icon">
+              {step.icon === 'inbox' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 4h18l-7 8.5V19l-4 2v-8.5Z" />
+                </svg>
+              )}
+              {step.icon === 'cluster' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="5" cy="6" r="2" />
+                  <circle cx="5" cy="18" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2.5" />
+                  <path d="m6.6 7.3 3.8 3.4M6.6 16.7l3.8-3.4M14 12h2.5" />
+                </svg>
+              )}
+              {step.icon === 'layers' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3 9 5-9 5-9-5Z" />
+                  <path d="m3 13 9 5 9-5" />
+                </svg>
+              )}
+              {step.icon === 'scale' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v18M7 21h10M5 7h14" />
+                  <path d="m5 7-3 6a3 3 0 0 0 6 0Z" />
+                  <path d="m19 7-3 6a3 3 0 0 0 6 0Z" />
+                </svg>
+              )}
+              {step.icon === 'target' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1" />
+                </svg>
+              )}
+            {step.icon === 'clipboard' && (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2" />
+              <path d="M9 4V3h6v1" />
+              <path d="m9 12 2 2 4-4M9 17h6" />
+            </svg>
+          )}
+          {step.icon === 'flask' && (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3" />
+              <path d="M7.5 14h9" />
+            </svg>
+          )}
+          {step.icon === 'docpen' && (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5" />
+              <path d="M13 3v5h5" />
+              <path d="M8 13h5M8 17h2" />
+              <path d="M19.5 13.5a1.4 1.4 0 0 1 2 2L16 21l-3 .5.5-3Z" />
+            </svg>
+          )}
+        </span>
+        <span class="sys-step-text">
+              <span class="sys-step-num">Step {i + 1}</span>
+              <span class="process-title">{step.title}</span>
+            </span>
+          </button>
+        </div>
+        <div
+          class="sys-panel"
+          id={`step-panel-${step.id}`}
+          role="region"
+          aria-labelledby={`step-tab-${step.id}`}
+          hidden={i !== 0}
+          data-step-panel
+        >
+          <dl class="sys-panel-rows">
+            {panelRows.map((row) => (
+              <div class="sys-panel-row">
+                <dt>{row.label}</dt>
+                <dd>{step[row.key]}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {step.id === 'segment' && (
+            <div class="mt-6">
+              <p class="stage-label mb-3">Funnel tag vocabulary</p>
+              <ul class="grid gap-3">
+                {funnelTags.map((tag) => (
+                  <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                    <span class="skill-chip funnel-chip shrink-0">{tag.label}</span>
+                    <span class="text-sm text-ink/70">{tag.definition}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {next && i === steps.length - 1 && (
+            <a href={next.href} class="sys-next-link mt-6">
+            {next.label}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </a>
+          )}
+        </div>
+      </>
+    ))
+  }
+</div>
+
+<script>
+  // One panel open at a time per stepper. Matches the process diagram's
+  // pattern: hover highlights a step on desktop, click or tap opens it.
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((stepper) => {
+    const triggers = Array.from(
+      stepper.querySelectorAll<HTMLButtonElement>('[data-step-trigger]')
+    );
+    const open = (target: HTMLButtonElement) => {
+      triggers.forEach((t) => {
+        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        const isTarget = t === target;
+        t.setAttribute('aria-expanded', String(isTarget));
+        t.closest('.sys-step')?.classList.toggle('is-open', isTarget);
+        if (panel) panel.hidden = !isTarget;
+      });
+    };
+    triggers.forEach((t) => t.addEventListener('click', () => open(t)));
+    const initial = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (initial) open(initial);
+  });
+</script>
