@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SystematizeStepper from '../components/SystematizeStepper.astro';
 import {
   buildingBlocks,
   systematizeSteps,
-  funnelTags,
+  prdSteps,
+  prdMapping,
+  prdStructure,
+  coordinatorSkillMd,
   claudeReads,
   claudeWrites,
   setupSteps,
@@ -13,20 +17,13 @@ import {
   starterSkillRepoUrl,
 } from '../data/systematize';
 
-const title = 'Systematize | Zahra Hassan';
+const title = 'Systematize: Problem to PRD | Zahra Hassan';
 const description =
-  'How I use a chain of Claude skills to turn customer problems into ranked opportunities: a step-by-step playbook you can follow to build your own.';
-
-const panelRows = [
-  { key: 'goal', label: 'Goal' },
-  { key: 'readsFrom', label: 'Reads from' },
-  { key: 'writesTo', label: 'Writes to' },
-  { key: 'checkpoint', label: 'Human checkpoint' },
-] as const;
+  'How I use two chains of Claude skills, with human review gates between them, to go from customer problems to a ranked opportunity and then a PRD draft. A step-by-step playbook you can follow to build your own.';
 
 const codeBlocks = [
   { id: 'skill-tree', label: 'Folder structure', code: skillTree },
-  { id: 'skill-md', label: 'SKILL.md', code: skillMd },
+  { id: 'skill-md', label: 'problem-to-opportunity/SKILL.md', code: skillMd },
 ];
 ---
 
@@ -46,12 +43,11 @@ const codeBlocks = [
         <div class="reveal">
           <p class="pill-tag text-ink mb-6">Systematize</p>
           <h1 class="font-serif text-[2rem] sm:text-[2.6rem] leading-[1.2] tracking-tight text-ink max-w-[720px]">
-            How I use AI to turn customer problems into opportunities.
+            How I use AI to go from customer problems to a PRD.
           </h1>
           <p class="mt-6 text-base sm:text-lg text-ink/80 max-w-[640px]">
-            I built this as a chain of Claude skills connected to the tools
-            where customer signals already live. Below is the playbook, step
-            by step, so you can build your own.
+            Two chains of Claude skills with human review gates between them.
+            Below is the playbook so you can build your own.
           </p>
           <p class="mt-4 text-sm text-ink/55 max-w-[640px]">
             No customer data is shown on this page. This is the method, not
@@ -87,7 +83,7 @@ const codeBlocks = [
     <section class="px-6 sm:px-10 py-16">
       <div class="max-w-[880px] mx-auto">
         <div class="reveal mb-10">
-          <p class="stage-label mb-2">The skill chain</p>
+          <p class="pill-tag text-ink mb-4">Part 1: Problem to opportunity</p>
           <h2 class="font-serif text-xl sm:text-2xl text-ink max-w-[560px]">
             Five steps, wide at the top and narrow at the bottom.
           </h2>
@@ -95,107 +91,98 @@ const codeBlocks = [
         </div>
 
         <div class="reveal">
-          <div class="sys-stepper" data-stepper>
-            <div class="sys-funnel" aria-hidden="true"></div>
-            {
-              systematizeSteps.map((step, i) => (
-                <>
-                  <div class="sys-step" style={`--col: ${i + 1}`}>
-                    <button
-                      type="button"
-                      class="sys-step-trigger"
-                      id={`step-tab-${step.id}`}
-                      aria-expanded={i === 0 ? 'true' : 'false'}
-                      aria-controls={`step-panel-${step.id}`}
-                      data-step-trigger
-                    >
-                      <span class="process-icon sys-icon">
-                        {step.icon === 'inbox' && (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 4h18l-7 8.5V19l-4 2v-8.5Z" />
-                          </svg>
-                        )}
-                        {step.icon === 'cluster' && (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="5" cy="6" r="2" />
-                            <circle cx="5" cy="18" r="2" />
-                            <circle cx="12" cy="12" r="2" />
-                            <circle cx="19" cy="12" r="2.5" />
-                            <path d="m6.6 7.3 3.8 3.4M6.6 16.7l3.8-3.4M14 12h2.5" />
-                          </svg>
-                        )}
-                        {step.icon === 'layers' && (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m12 3 9 5-9 5-9-5Z" />
-                            <path d="m3 13 9 5 9-5" />
-                          </svg>
-                        )}
-                        {step.icon === 'scale' && (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3v18M7 21h10M5 7h14" />
-                            <path d="m5 7-3 6a3 3 0 0 0 6 0Z" />
-                            <path d="m19 7-3 6a3 3 0 0 0 6 0Z" />
-                          </svg>
-                        )}
-                        {step.icon === 'target' && (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" />
-                            <circle cx="12" cy="12" r="5" />
-                            <circle cx="12" cy="12" r="1" />
-                          </svg>
-                        )}
-                      </span>
-                      <span class="sys-step-text">
-                        <span class="sys-step-num">Step {i + 1}</span>
-                        <span class="process-title">{step.title}</span>
-                      </span>
-                    </button>
-                  </div>
-                  <div
-                    class="sys-panel"
-                    id={`step-panel-${step.id}`}
-                    role="region"
-                    aria-labelledby={`step-tab-${step.id}`}
-                    hidden={i !== 0}
-                    data-step-panel
-                  >
-                    <dl class="sys-panel-rows">
-                      {panelRows.map((row) => (
-                        <div class="sys-panel-row">
-                          <dt>{row.label}</dt>
-                          <dd>{step[row.key]}</dd>
-                        </div>
-                      ))}
-                    </dl>
+          <SystematizeStepper
+            steps={systematizeSteps}
+            variant="funnel"
+            next={{ href: '#handoff', label: 'Next: hand off to Part 2, Opportunity to PRD' }}
+          />
+        </div>
+      </div>
+    </section>
 
-                    {step.id === 'segment' && (
-                      <div class="mt-6">
-                        <p class="stage-label mb-3">Funnel tag vocabulary</p>
-                        <ul class="grid gap-3">
-                          {funnelTags.map((tag) => (
-                            <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                              <span class="skill-chip funnel-chip shrink-0">{tag.label}</span>
-                              <span class="text-sm text-ink/70">{tag.definition}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+    <!-- Handoff between Part 1 and Part 2 -->
+    <section id="handoff" class="px-6 sm:px-10 scroll-mt-24" aria-label="Handoff from Part 1 to Part 2">
+      <div class="max-w-[880px] mx-auto">
+        <div class="sys-handoff reveal">
+          <span class="sys-handoff-line" aria-hidden="true"></span>
+          <span class="sys-handoff-node">Ranked opportunity brief</span>
+          <span class="sys-handoff-line" aria-hidden="true"></span>
+          <p class="sys-handoff-caption">The output of Part 1 is the input of Part 2.</p>
+        </div>
+      </div>
+    </section>
 
-                    {i === systematizeSteps.length - 1 && (
-                      <a href="#connect-tools" class="sys-next-link mt-6">
-                        Next steps: connect your tools and build your own
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M12 5v14" />
-                          <path d="m19 12-7 7-7-7" />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
-                </>
-              ))
-            }
+    <!-- Part 2: Opportunity to PRD -->
+    <section class="px-6 sm:px-10 py-16">
+      <div class="max-w-[880px] mx-auto">
+        <div class="reveal mb-10">
+          <p class="pill-tag text-ink mb-4">Part 2: Opportunity to PRD</p>
+          <h2 class="font-serif text-xl sm:text-2xl text-ink max-w-[560px]">
+            Three steps from one opportunity to a PRD draft.
+          </h2>
+          <p class="mt-3 text-sm text-ink/55">Select a step to see what it does.</p>
+        </div>
+
+        <div class="reveal">
+          <SystematizeStepper
+            steps={prdSteps}
+            variant="line"
+            next={{ href: '#connect-tools', label: 'Next steps: connect your tools and build your own' }}
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- From sizing to PRD: where each section comes from -->
+    <section class="px-6 sm:px-10 py-16">
+      <div class="max-w-[880px] mx-auto">
+        <div class="reveal mb-8">
+          <p class="stage-label mb-2">From sizing to PRD</p>
+          <h2 class="font-serif text-xl sm:text-2xl text-ink max-w-[600px]">
+            Where each PRD section comes from.
+          </h2>
+        </div>
+        <div class="sys-table-muted reveal mb-4">
+          <table class="sys-table">
+            <thead>
+              <tr>
+                <th scope="col">PRD section</th>
+                <th scope="col">Comes from</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                prdMapping.map((row) => (
+                  <tr>
+                    <td>{row.section}</td>
+                    <td>{row.source}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="reveal text-sm text-ink/55">
+          Every number in the PRD traces back to an earlier step.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRD structure -->
+    <section class="px-6 sm:px-10 py-16">
+      <div class="max-w-[880px] mx-auto">
+        <div class="reveal mb-8">
+          <p class="stage-label mb-2">PRD structure</p>
+          <h2 class="font-serif text-xl sm:text-2xl text-ink max-w-[600px]">
+            Ten sections, drafted for human review.
+          </h2>
+        </div>
+        <div class="code-block reveal">
+          <div class="code-block-head">
+            <span>PRD draft</span>
+            <button type="button" class="code-copy" data-copy-target="prd-structure">Copy</button>
           </div>
+          <pre><code id="prd-structure">{prdStructure}</code></pre>
         </div>
       </div>
     </section>
@@ -255,7 +242,7 @@ const codeBlocks = [
         <div class="reveal mb-8">
           <p class="stage-label mb-2">The skill structure</p>
           <h2 class="font-serif text-xl sm:text-2xl text-ink max-w-[600px]">
-            One folder, one SKILL.md, a few templates.
+            One folder per skill, plus a coordinator.
           </h2>
         </div>
 
@@ -277,6 +264,22 @@ const codeBlocks = [
         <p class="reveal mt-4 text-sm text-ink/55">
           Illustrative structure. Descriptions matter most: Claude uses them to
           decide when to load a skill.
+        </p>
+
+        <div class="code-block reveal mt-8">
+          <div class="code-block-head">
+            <span>customer-problem-to-prd/SKILL.md (coordinator)</span>
+            <button type="button" class="code-copy" data-copy-target="coordinator-md">Copy</button>
+          </div>
+          <pre><code id="coordinator-md">{coordinatorSkillMd}</code></pre>
+        </div>
+        <p class="reveal mt-4 text-sm text-ink/55">
+          Illustrative structure. The coordinator runs the skills in order and
+          stops at every gate.
+        </p>
+        <p class="reveal mt-2 text-sm text-ink/80">
+          The PRD skill is manual-only (<code class="sys-inline-code">disable-model-invocation</code>),
+          so it never runs on its own.
         </p>
       </div>
     </section>
@@ -300,11 +303,12 @@ const codeBlocks = [
         <div class="card-hard reveal p-6 sm:p-10">
           <p class="pill-tag text-ink mb-5">Get the skill</p>
           <h2 class="font-serif text-2xl sm:text-3xl text-ink mb-4">
-            Starter skill on GitHub
+            Starter skills on GitHub
           </h2>
           <p class="text-ink/80 leading-relaxed max-w-[600px] mb-6">
-            The folder structure and SKILL.md above, ready to copy into your
-            own project and adapt to your definitions.
+            Starter skills on GitHub: problem-to-opportunity,
+            opportunity-assessment, feasibility-spike, prd-writer, and the
+            coordinator.
           </p>
           {
             starterSkillRepoUrl ? (
@@ -329,26 +333,6 @@ const codeBlocks = [
 </Layout>
 
 <script>
-  // Stepper: one panel open at a time. Matches the process diagram's
-  // pattern (hover highlights a node on desktop, click/tap opens it).
-  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((stepper) => {
-    const triggers = Array.from(
-      stepper.querySelectorAll<HTMLButtonElement>('[data-step-trigger]')
-    );
-    const open = (target: HTMLButtonElement) => {
-      triggers.forEach((t) => {
-        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
-        const isTarget = t === target;
-        t.setAttribute('aria-expanded', String(isTarget));
-        t.closest('.sys-step')?.classList.toggle('is-open', isTarget);
-        if (panel) panel.hidden = !isTarget;
-      });
-    };
-    triggers.forEach((t) => t.addEventListener('click', () => open(t)));
-    const initial = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
-    if (initial) open(initial);
-  });
-
   // Copy buttons on code blocks.
   document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {

@@ -717,7 +717,7 @@ body {
 @media (min-width: 640px) {
   .sys-stepper {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
     column-gap: 0.5rem;
   }
 
@@ -791,6 +791,77 @@ body {
   .sys-panel-row:first-child dt {
     padding-top: 0.15rem;
   }
+}
+
+/* Line variant (Part 2): a plain muted connector instead of the funnel */
+.sys-stepper--line .sys-funnel {
+  width: 2px;
+  left: 21px;
+  clip-path: none;
+  background-color: color-mix(in srgb, var(--color-terracotta) 45%, transparent);
+}
+
+@media (min-width: 640px) {
+  .sys-stepper--line .sys-funnel {
+    width: auto;
+    height: 2px;
+    left: auto;
+    margin: 21px calc(50% / var(--cols, 5)) 0;
+  }
+}
+
+/* Handoff between Part 1 and Part 2: line, node, line, caption */
+.sys-handoff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sys-handoff-line {
+  display: block;
+  width: 2px;
+  height: 3rem;
+  background-color: color-mix(in srgb, var(--color-terracotta) 45%, transparent);
+}
+
+.sys-handoff-node {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  box-shadow: 3px 3px 0 0 color-mix(in srgb, var(--color-terracotta) 55%, transparent);
+}
+
+.sys-handoff-caption {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+/* Muted table wrapper: hairline border, no hard shadow */
+.sys-table-muted {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sys-table-muted .sys-table th {
+  border-bottom-width: 1px;
+  border-bottom-color: color-mix(in srgb, var(--color-line) 70%, transparent);
+}
+
+.sys-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background-color: color-mix(in srgb, #000 18%, var(--color-cream));
 }
 
 /* Read vs write table */

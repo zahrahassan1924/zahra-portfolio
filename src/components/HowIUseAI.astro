@@ -19,14 +19,25 @@ import { processSteps, prototypeSteps, shipSteps } from '../data/processSteps';
         From customer noise to ranked opportunities.
       </h3>
       <p class="text-ink/80 leading-relaxed max-w-[640px] mb-6">
-        A skill chain I built in Claude that turns tickets, sales notes, and
-        interviews into one prioritized opportunity brief.
+        A skill chain I built in Claude that turns customer signals into a
+        prioritized opportunity, then into a PRD draft I review before it
+        goes anywhere.
       </p>
-      <ol class="funnel-strip mb-8" aria-label="Skill chain stages">
-        {['Collect', 'Cluster', 'Segment', 'Size', 'Prioritize'].map((stage) => (
-          <li><span class="skill-chip funnel-chip">{stage}</span></li>
+      <div class="grid gap-4 mb-8">
+        {[
+          { label: 'Problem to opportunity', stages: ['Collect', 'Cluster', 'Segment', 'Size', 'Prioritize'] },
+          { label: 'Opportunity to PRD', stages: ['Assess', 'Spike', 'PRD draft'] },
+        ].map((group) => (
+          <div>
+            <p class="stage-label mb-2">{group.label}</p>
+            <ol class="funnel-strip" aria-label={`${group.label} stages`}>
+              {group.stages.map((stage) => (
+                <li><span class="skill-chip funnel-chip">{stage}</span></li>
+              ))}
+            </ol>
+          </div>
         ))}
-      </ol>
+      </div>
       <a href="/systematize" class="btn-hard">See how it works</a>
     </div>
 
